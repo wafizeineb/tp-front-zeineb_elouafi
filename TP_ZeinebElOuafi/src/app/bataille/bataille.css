@@ -1,0 +1,106 @@
+h1,
+.consigne,
+.duel,
+.en-cours,
+.resultat {
+  text-align: center;
+}
+
+h1 {
+  color: var(--couleur-principale);
+}
+
+.choix {
+  list-style: none;
+  padding: 0;
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.kitsune {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background-color: var(--couleur-carte);
+  border: 2px solid gray;
+  border-radius: var(--arrondi);
+  cursor: pointer;
+}
+
+.kitsune.selectionne {
+  border-color: var(--couleur-principale);
+  background-color: rgb(140, 227, 151);
+}
+
+.badge {
+  background-color: var(--couleur-boost);
+  color: white;
+  padding: 2px 8px;
+  border-radius: var(--arrondi);
+  font-size: 0.8rem;
+  margin-left: 30px;
+}
+
+.stats {
+  font-size: 0.9rem;
+  color: gray;
+}
+
+.duel {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.combat {
+  display: block;
+  margin: 0 auto;
+  padding: 10px 30px;
+  background-color: var(--couleur-principale);
+  color: white;
+  border: none;
+  border-radius: var(--arrondi);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  background-color: var(--couleur-desactive);
+  cursor: not-allowed;
+}
+
+.en-cours {
+  font-style: italic;
+}
+
+.resultat {
+  font-weight: bold;
+  font-size: 1.3rem;
+  color: green;
+}
+
+.coche {
+  color: green;
+  font-weight: bold;
+  margin-right: 6px;
+}
+
+/* Kitsune en repos : grisé et non cliquable */
+.kitsune.repos {
+  opacity: 0.5;
+  background-color: rgb(222, 233, 222);
+}
+
+.banniere {
+  display: block;
+  margin: 0 auto;
+  padding: 10px;
+  max-width: 500px;
+  width: 50%;
+  height: 200px;
+  object-fit: cover;
+}

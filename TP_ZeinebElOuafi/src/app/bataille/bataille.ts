@@ -19,9 +19,7 @@ export class Bataille {
   protected disponibles = computed(() =>
     this.gestionKitsunes.kitsunes().filter((k) => !k.enRepos)
   );
-  protected nbEnRepos = computed(
-    () => this.gestionKitsunes.kitsunes().length - this.disponibles().length
-  );
+  protected kitsunes = this.gestionKitsunes.kitsunes;
 
   protected selection = signal<number[]>([]);
   protected combattants = computed(() =>
@@ -36,6 +34,9 @@ export class Bataille {
   }
 
   protected choisir(id: number): void {
+    if (!this.disponibles().some((k) => k.id === id)) {
+      return;
+    }
     if (this.estSelectionne(id)) {
       this.selection.update((ids) => ids.filter((i) => i !== id));
     } else if (this.selection().length < 2) {

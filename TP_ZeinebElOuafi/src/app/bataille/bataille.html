@@ -1,29 +1,38 @@
+<img class="banniere" src="combat.webp" alt="Deux kitsunes qui s'affrontent" />
 <h1>Bataille</h1>
 
 <p class="consigne">Choisis 2 Kitsunes disponibles ({{ selection().length }}/2)</p>
-@if (nbEnRepos() > 0) {
-  <p class="info"> {{ nbEnRepos() }} Kitsunes en repos ne peuvent pas combattre.</p>
-}
 
 <ul class="choix">
-  @for (k of disponibles(); track k.id) {
+  @for (k of kitsunes(); track k.id) {
     <li>
       <button
         class="kitsune"
         [class.selectionne]="estSelectionne(k.id)"
-        [disabled]="enCours()"
+        [class.repos]="k.enRepos"
+        [disabled]="enCours() || k.enRepos"
         (click)="choisir(k.id)">
-        <strong>{{ k.nom }}</strong>
-        @if (k.boost) {
-          <span class="badge">BOOST</span>
+        <span class="nom">
+          @if (estSelectionne(k.id)) {
+            <span class="coche">✔</span>
+          }
+          <strong>{{ k.nom }}</strong>
+          @if (k.boost) {
+            <span class="badge">BOOST</span>
+          }
+        </span>
+        @if (k.enRepos) {
+          <span class="stats">En repos</span>
+        } @else {
+          <span class="stats">PV {{ k.pv }} · Force {{ k.force }} · Vitesse {{ k.vitesse }}</span>
         }
-        <span class="stats">PV {{ k.pv }} · Force {{ k.force }} · Vitesse {{ k.vitesse }}</span>
       </button>
     </li>
   } @empty {
-    <p>Aucun Kitsune disponible pour le moment...</p>
+    <p>Aucun Kitsune pour le moment...</p>
   }
 </ul>
+
 
 @if (combattants().length === 2) {
   <p class="duel">{{ combattants()[0].nom }} VS {{ combattants()[1].nom }}</p>
