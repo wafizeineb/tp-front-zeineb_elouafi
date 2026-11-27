@@ -1,0 +1,64 @@
+/* La fiche du kitsune */
+.carte {
+  max-width: 500px;
+  margin: var(--espacement) auto;
+  padding: var(--espacement);
+  background-color: var(--couleur-carte);
+  border: 2px solid var(--couleur-principale);
+  border-radius: var(--arrondi);
+}
+
+/* Kitsune boosté */
+.carte.booste {
+  border-color: var(--couleur-boost);
+}
+
+h1 {
+  color: var(--couleur-principale);
+}
+
+/* Badge BOOST */
+.badge {
+  background-color: var(--couleur-boost);
+  color: var(--couleur-carte);
+  padding: 2px 8px;
+  border-radius: var(--arrondi);
+  font-size: 0.8rem;
+}
+
+/* Les attributs sur 2 colonnes */
+.stats {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.stats span {
+  font-weight: bold;
+}
+
+/* Bouton boost */
+button {
+  background-color: var(--couleur-principale);
+  color: var(--couleur-carte);
+  border: none;
+  padding: 0.5rem var(--espacement);
+  border-radius: var(--arrondi);
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+button:disabled {
+  background-color: var(--couleur-desactive);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.message {
+  font-style: italic;
+}

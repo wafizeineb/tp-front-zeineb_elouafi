@@ -1,0 +1,17 @@
+.introuvable {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+h1 {
+  color: var(--couleur-principale);
+}
+
+a {
+  display: inline-block;
+  margin-top: var(--espacement);
+  padding: 8px 16px;
+  background-color: var(--couleur-principale);
+  color: white;
+  border-radius: var(--arrondi);
+}

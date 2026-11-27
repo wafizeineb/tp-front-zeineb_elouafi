@@ -1,0 +1,15 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --couleur-principale: red;
+  --couleur-fond: lightgray;
+  --couleur-carte: white;
+  --couleur-texte: black;
+  --couleur-boost: blue;
+  --couleur-desactive: gray;
+  --arrondi: 8px;
+}
+body {
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-family:Arial, sans-serif;
+}

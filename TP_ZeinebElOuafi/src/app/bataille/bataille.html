@@ -1,0 +1,39 @@
+<h1>Bataille</h1>
+
+<p class="consigne">Choisis 2 Kitsunes disponibles ({{ selection().length }}/2)</p>
+@if (nbEnRepos() > 0) {
+  <p class="info"> {{ nbEnRepos() }} Kitsunes en repos ne peuvent pas combattre.</p>
+}
+
+<ul class="choix">
+  @for (k of disponibles(); track k.id) {
+    <li>
+      <button
+        class="kitsune"
+        [class.selectionne]="estSelectionne(k.id)"
+        [disabled]="enCours()"
+        (click)="choisir(k.id)">
+        <strong>{{ k.nom }}</strong>
+        @if (k.boost) {
+          <span class="badge">BOOST</span>
+        }
+        <span class="stats">PV {{ k.pv }} · Force {{ k.force }} · Vitesse {{ k.vitesse }}</span>
+      </button>
+    </li>
+  } @empty {
+    <p>Aucun Kitsune disponible pour le moment...</p>
+  }
+</ul>
+
+@if (combattants().length === 2) {
+  <p class="duel">{{ combattants()[0].nom }} VS {{ combattants()[1].nom }}</p>
+  <button class="combat" [disabled]="enCours()" (click)="lancerCombat()">Combat !</button>
+}
+
+@if (enCours()) {
+  <p class="en-cours">Combat en cours...</p>
+}
+
+@if (resultat()) {
+  <p class="resultat">{{ resultat() }}</p>
+}

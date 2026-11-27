@@ -1,0 +1,34 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background-color: rgb(19, 72, 5);
+}
+
+.logo {
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.liens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+}
+
+.liens a {
+  color: white;
+}
+
+
+.liens a.active {
+  font-weight: bold;
+  border-bottom: 2px solid white;
+}

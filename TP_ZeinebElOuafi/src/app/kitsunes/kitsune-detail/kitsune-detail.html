@@ -1,0 +1,22 @@
+@if (kitsune(); as k) {
+  <article class="carte" [class.booste]="k.boost">
+    <h1>{{ k.nom }} @if (k.boost) { <span class="badge">BOOST</span> }</h1>
+    <p class="description">{{ k.description }}</p>
+
+    <ul class="stats">
+      <li><span>PV</span> {{ k.pv }}</li>
+      <li><span>Force</span> {{ k.force }}</li>
+      <li><span>Vitesse</span> {{ k.vitesse }}</li>
+      <li><span>Victoires</span> {{ k.victoires }}</li>
+      <li><span>En repos</span> {{ k.enRepos ? 'Oui' : 'Non' }}</li>
+      <li><span>Boost</span> {{ k.boost ? 'Oui' : 'Non' }}</li>
+    </ul>
+
+    <button (click)="tenterBoost()" [disabled]="boutonDesactive()">
+      Tenter un boost ({{ chanceBoost }}% de chance)
+    </button>
+    @if (message()) {
+      <p class="message">{{ message() }}</p>
+    }
+  </article>
+}

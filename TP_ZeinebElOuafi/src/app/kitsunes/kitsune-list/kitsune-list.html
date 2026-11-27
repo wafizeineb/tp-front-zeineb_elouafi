@@ -1,0 +1,11 @@
+<h1>Mes Kitsunes</h1>
+
+<ul class="liste">
+  @for (k of kitsunes(); track k.id) {
+    <li>
+      <app-kitsune-carte [kitsune]="k" />
+    </li>
+  } @empty {
+    <p>Aucun kitsune pour le moment...</p>
+  }
+</ul>

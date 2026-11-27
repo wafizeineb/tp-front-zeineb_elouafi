@@ -1,0 +1,11 @@
+<a class="carte" [class.booste]="kitsune().boost" [routerLink]="['/kitsunes', kitsune().id]">
+  <span class="nom">
+    {{ kitsune().nom }}
+    @if (kitsune().boost) {
+      <span class="badge">BOOST</span>
+    }
+  </span>
+  <span class="etat" [class.repos]="kitsune().enRepos">
+    {{ kitsune().enRepos ? 'En repos' : 'Disponible' }}
+  </span>
+</a>

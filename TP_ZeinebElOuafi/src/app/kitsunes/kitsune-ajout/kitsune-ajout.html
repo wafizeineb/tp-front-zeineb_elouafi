@@ -1,0 +1,50 @@
+<h1>Ajouter un Kitsune</h1>
+
+<form class="formulaire" [formRoot]="form">
+  <label for="nom">Nom</label>
+  <input id="nom" placeholder="saisir un nom" [formField]="form.nom" />
+  @if (form.nom().dirty() && form.nom().invalid()) {
+    @for (error of form.nom().errors(); track error) {
+      <p class="erreur">{{ error.message }}</p>
+    }
+  }
+  @if (nomDejaPris()) {
+    <p class="erreur">Ce nom est déjà utilisé par un autre Kitsune.</p>
+  }
+
+  <label for="description">Description</label>
+  <textarea id="description" placeholder="Décris ton kitsune" [formField]="form.description"></textarea>
+  @if (form.description().dirty() && form.description().invalid()) {
+    @for (error of form.description().errors(); track error) {
+      <p class="erreur">{{ error.message }}</p>
+    }
+  }
+
+  <label for="pv">PV</label>
+  <input id="pv" type="number" placeholder="donner son pv" [formField]="form.pv" />
+  @if (form.pv().dirty() && form.pv().invalid()) {
+    @for (error of form.pv().errors(); track error) {
+      <p class="erreur">{{ error.message }}</p>
+    }
+  }
+
+  <label for="force">Force</label>
+  <input id="force" type="number" placeholder="donner sa force" [formField]="form.force" />
+  @if (form.force().dirty() && form.force().invalid()) {
+    @for (error of form.force().errors(); track error) {
+      <p class="erreur">{{ error.message }}</p>
+    }
+  }
+
+  <label for="vitesse">Vitesse</label>
+  <input id="vitesse" type="number" placeholder="donner sa vitesse" [formField]="form.vitesse" />
+  @if (form.vitesse().dirty() && form.vitesse().invalid()) {
+    @for (error of form.vitesse().errors(); track error) {
+      <p class="erreur">{{ error.message }}</p>
+    }
+  }
+
+  <button type="submit" [disabled]="form().invalid() || nomDejaPris()">
+    Créer le Kitsune
+  </button>
+</form>
